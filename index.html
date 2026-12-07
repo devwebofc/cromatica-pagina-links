@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cromática · Escola de Música e Produtora de Filmes em Patrocínio (MG)</title>
 <meta name="description" content="Cromática: escola de música para todas as idades e produtora de filmes e novelas feitas para o celular, em Patrocínio (MG). Fale no WhatsApp, assista às novelas e venha nos visitar.">
-<meta name="theme-color" content="#17171B">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#E3000B">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -51,14 +50,14 @@
 
 <style>
 :root{
-  --bg:#17171B;
-  --surface:#222228;
-  --surface-hi:#2A2A31;
-  --line:rgba(225,226,232,.10);
+  --bg:#E3000B;
+  --bg-deep:#C4000A;
+  --ink:#17171B;
+  --card:#FFFFFF;
+  --card-hi:#F3F3F6;
   --text:#FFFFFF;
-  --text-2:#B4B5BF;
+  --ink-2:#55555F;
   --neutral:#E1E2E8;
-  --red:#E3000B;
   --yellow:#FFE600;
   --blue:#2E4BFF;
   --wheel:#E3000B 0 8.333%,#FF5A1F 0 16.666%,#FF9A1F 0 25%,#FFE600 0 33.333%,#9BD62F 0 41.666%,#1FC48D 0 50%,#14B8C4 0 58.333%,#2E4BFF 0 66.666%,#6A4DDB 0 75%,#9A4DDB 0 83.333%,#D63384 0 91.666%,#F0386B 0 100%;
@@ -67,30 +66,23 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;min-height:100%;background:linear-gradient(180deg,var(--bg) 0,var(--bg) 40%,var(--bg-deep) 100%) var(--bg)}
 body{
   margin:0;min-height:100vh;min-height:100dvh;
-  background:var(--bg);color:var(--text);
+  color:var(--text);
   font:400 1rem/1.45 var(--f-text);
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  overflow-x:hidden;position:relative;
 }
-/* Atmosfera: roda cromática nascendo como meio sol, atrás do cabeçalho */
+/* Atmosfera: o meio sol listrado da logo, gigante e translúcido, nascendo atrás do cabeçalho */
 body::before{
-  content:"";position:fixed;z-index:-1;pointer-events:none;
-  left:50%;top:-430px;width:820px;height:820px;margin-left:-410px;
-  border-radius:50%;
-  background:conic-gradient(from 0deg,#E3000B,#FF5A1F,#FF9A1F,#FFE600,#9BD62F,#1FC48D,#14B8C4,#2E4BFF,#6A4DDB,#9A4DDB,#D63384,#F0386B,#E3000B);
-  -webkit-mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
-          mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
-  opacity:.42;
-  animation:spin 120s linear infinite;
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;top:-60px;width:980px;height:490px;margin-left:-490px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 3 328 166'%3E%3Cmask id='m'%3E%3Cpath d='M9 168a162.5 162.5 0 0 1 325 0z' fill='%23fff'/%3E%3Cpath d='M-10-15 172 167 354-15M-10 36l131 131M223 167l131-131M-10 88l79 79M275 167l79-79' stroke='%23000' stroke-width='3.4'/%3E%3C/mask%3E%3Crect width='344' height='170' fill='%23fff' mask='url(%23m)'/%3E%3C/svg%3E") center bottom/980px auto no-repeat;
+  opacity:.08;
+  animation:sunrise 1.6s var(--ease) both;
 }
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0,rgba(23,23,27,.35) 30%,var(--bg) 62%);
-}
-@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes sunrise{from{opacity:0;transform:translateY(60px)}to{opacity:.08;transform:none}}
 
 .wrap{
   width:100%;max-width:440px;margin:0 auto;
@@ -105,27 +97,23 @@ body::after{
 header{text-align:center;padding-top:8px}
 .loc{
   display:inline-block;margin:0 0 22px;padding:6px 14px;
-  border:1px solid var(--line);border-radius:999px;
-  background:rgba(23,23,27,.55);
-  font-size:.8125rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--neutral);
+  border-radius:999px;background:var(--ink);
+  font-size:.8125rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;
 }
-.logo{display:block;margin:0 auto 6px;width:104px;height:104px}
+.logo{display:block;margin:0 auto 14px;width:168px;height:auto;aspect-ratio:328/166}
 h1,h2,.ft-brand{font-family:var(--f-title);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
-h1{
-  margin:0;font-size:clamp(3.1rem,17vw,4.75rem);line-height:.86;
-  color:var(--text);
-}
-.slogan{
-  margin:12px 0 0;font-size:1.0625rem;font-weight:600;letter-spacing:.02em;color:var(--neutral);
-}
+h1{margin:0;font-size:clamp(3.1rem,17vw,4.75rem);line-height:.86;color:#fff}
+.slogan{margin:12px 0 0;font-size:1.0625rem;font-weight:600;letter-spacing:.02em}
 .strip{
   display:block;height:8px;width:100%;max-width:264px;margin:18px auto;border-radius:999px;
   background:linear-gradient(90deg,var(--wheel));
+  box-shadow:0 0 0 3px var(--ink);
 }
-.tag{
-  margin:0 auto;max-width:30ch;font-size:1rem;color:var(--text-2);
+.tag{margin:0 auto;max-width:30ch;font-size:1.0625rem}
+.tag em{
+  font-style:normal;font-weight:600;
+  text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px;
 }
-.tag em{font-style:normal;color:var(--yellow)}
 
 /* Links */
 main{margin-top:30px}
@@ -133,21 +121,22 @@ main{margin-top:30px}
 h2{
   display:flex;align-items:center;gap:12px;
   margin:0 0 12px;padding:0 6px;
-  font-size:.9375rem;letter-spacing:.08em;color:var(--neutral);
+  font-size:.9375rem;letter-spacing:.08em;color:#fff;
 }
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+h2::after{content:"";flex:1;height:2px;background:rgba(255,255,255,.35)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 
 .lk{
-  --c:var(--neutral);--ic:var(--bg);
+  --c:var(--neutral);--ic:var(--ink);
   position:relative;display:flex;align-items:center;gap:14px;
   width:100%;min-height:68px;padding:10px 18px 10px 10px;
-  border:1px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--text);
+  border:0;border-radius:999px;
+  background:var(--card);color:var(--ink);
+  box-shadow:0 4px 0 var(--ink);
   font:inherit;text-align:left;text-decoration:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
-  transition:transform .25s var(--ease),border-color .25s,background-color .25s;
-  animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 120ms);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s;
+  animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 150ms);
 }
 .chip{
   flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
@@ -157,75 +146,76 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .chip svg{width:24px;height:24px}
 .tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .tx strong{font-weight:600;font-size:1.0625rem;line-height:1.25}
-.tx small{font-size:.875rem;color:var(--text-2);overflow-wrap:break-word;line-height:1.3;margin-top:2px}
-.go{flex:none;width:20px;height:20px;color:var(--text-2);transition:transform .25s var(--ease),color .25s}
+.tx small{font-size:.875rem;color:var(--ink-2);overflow-wrap:break-word;line-height:1.3;margin-top:2px}
+.go{flex:none;width:20px;height:20px;color:var(--ink);transition:transform .25s var(--ease)}
 
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 @media (hover:hover){
-  .lk:hover{transform:translateY(-2px);border-color:var(--c);background:var(--surface-hi)}
+  .lk:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);background:var(--card-hi)}
   .lk:hover .chip{transform:rotate(-8deg) scale(1.06)}
-  .lk:hover .go{transform:translate(2px,-2px);color:var(--text)}
+  .lk:hover .go{transform:translate(2px,-2px)}
 }
-.lk:active{transform:scale(.98)}
+.lk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 
 /* Destaque: WhatsApp */
 .lk.main{
-  min-height:84px;border-radius:32px;border-color:transparent;
-  background:var(--red);
-  box-shadow:0 14px 34px -14px rgba(227,0,11,.75);
-  padding-right:20px;
+  min-height:84px;border-radius:32px;padding-right:20px;
+  background:var(--ink);color:#fff;
+  box-shadow:0 4px 0 var(--yellow);
 }
-.lk.main .chip{width:56px;height:56px;background:#fff;color:var(--red)}
+.lk.main .chip{width:56px;height:56px;--c:var(--yellow);--ic:var(--ink)}
 .lk.main .chip svg{width:28px;height:28px}
 .lk.main .tx strong{font-size:1.125rem}
-.lk.main .tx small,.lk.main .go{color:#fff}
-@media (hover:hover){.lk.main:hover{background:#C9000A;border-color:transparent}}
+.lk.main .tx small{color:#C9CAD2}
+.lk.main .go{color:var(--yellow)}
+@media (hover:hover){.lk.main:hover{background:#000;box-shadow:0 6px 0 var(--yellow)}}
+.lk.main:active{box-shadow:0 1px 0 var(--yellow)}
 
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.lk:focus-visible{outline-offset:4px}
+.lk:focus-visible{outline-offset:6px}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* Rodapé */
-footer{margin-top:44px;text-align:center;color:var(--text-2);font-size:.875rem}
-footer .strip{height:4px;max-width:120px;margin:0 auto 18px}
-.ft-brand{margin:0;font-size:1.5rem;color:var(--text);line-height:1}
+footer{margin-top:44px;text-align:center;font-size:.9375rem}
+footer .strip{height:4px;max-width:120px;margin:0 auto 18px;box-shadow:0 0 0 2px var(--ink)}
+.ft-brand{margin:0;font-size:1.5rem;line-height:1}
 footer p{margin:6px 0 0}
 
 /* Pix: bottom sheet */
 dialog{
   width:100%;max-width:440px;margin:auto auto 0;padding:0;border:0;
   border-radius:28px 28px 0 0;
-  background:var(--neutral);color:var(--bg);
+  background:var(--neutral);color:var(--ink);
   font:inherit;
 }
 dialog[open]{animation:sheet .35s var(--ease)}
-dialog::backdrop{background:rgba(10,10,12,.72)}
+dialog::backdrop{background:rgba(23,23,27,.75)}
 @keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet{padding:22px 22px max(24px,env(safe-area-inset-bottom))}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sheet h2{margin:0;padding:0;font-size:1.75rem;color:var(--bg);letter-spacing:0}
+.sheet h2{margin:0;padding:0;font-size:1.75rem;color:var(--ink);letter-spacing:0}
 .sheet h2::after{display:none}
 .x{
   display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;
-  background:#fff;color:var(--bg);cursor:pointer;
+  background:#fff;color:var(--ink);cursor:pointer;
 }
 .x svg{width:22px;height:22px}
 .sheet p{margin:10px 0 0;color:#3A3A42}
 .key-box{margin:18px 0 0;padding:14px 16px;border-radius:20px;background:#fff}
 .key-box dt{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A4A52}
-.key-box dd{margin:2px 0 0;font-size:1.25rem;font-weight:600;overflow-wrap:anywhere;color:var(--bg)}
+.key-box dd{margin:2px 0 0;font-size:1.25rem;font-weight:600;overflow-wrap:anywhere;color:var(--ink)}
 .key-box dd + dt{margin-top:12px}
 .copy{
   display:flex;align-items:center;justify-content:center;gap:10px;
   width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;
-  background:var(--red);color:#fff;font:600 1.0625rem var(--f-text);cursor:pointer;
+  background:var(--bg);color:#fff;font:600 1.0625rem var(--f-text);cursor:pointer;
   transition:transform .2s var(--ease),background-color .2s;
 }
 .copy svg{width:20px;height:20px}
 .copy:active{transform:scale(.98)}
-.copy.ok{background:var(--bg)}
+.copy.ok{background:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 dialog :focus-visible{outline-color:var(--blue)}
 
@@ -260,7 +250,7 @@ dialog :focus-visible{outline-color:var(--blue)}
 <div class="wrap">
   <header>
     <p class="loc">Patrocínio · MG</p>
-    <img class="logo" src="favicon.svg" width="104" height="104" alt="Símbolo da Cromática: meio sol vermelho sobre um cavalete" fetchpriority="high" decoding="async">
+    <img class="logo" src="logo-branco.svg" width="168" height="85" alt="Símbolo da Cromática: meio sol listrado com um cavalete de pintura" fetchpriority="high">
     <h1>Cromática</h1>
     <p class="slogan">Música, Filmes e Educação</p>
     <span class="strip" aria-hidden="true"></span>
